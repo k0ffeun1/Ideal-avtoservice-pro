@@ -1,0 +1,106 @@
+/* Mobile hero: preserve the 60% photo crop and overlap its dark lower edge with the content. */
+.header .header-mobile-phone{display:none}
+.hero .hero-scroll-services{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:center;flex:none;gap:3px;min-width:120px;min-height:44px;padding:4px 12px;color:var(--text-muted);font-size:10px;font-weight:600;line-height:1.3;letter-spacing:.18em;text-transform:uppercase;transition:color .2s}
+.hero .hero-scroll-services svg{width:22px;height:22px;color:var(--accent);transition:transform .2s}
+@media(prefers-reduced-motion:no-preference){.hero .hero-scroll-services:hover svg{transform:translateY(3px)}}
+.hero .hero-scroll-services:hover,.hero .hero-scroll-services:focus-visible{color:var(--accent)}
+/* Same booking and scroll cue on desktop and mobile. */
+@media(min-width:761px){
+  .hero{padding-bottom:80px}
+  .hero .hero-content{position:static}
+  .hero .hero-content > :not(.hero-scroll-services){position:relative;z-index:1}
+  .hero .actions{justify-content:flex-start}
+  .hero .actions .hero-book{width:250px;max-width:100%;height:44px;min-height:44px;padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.3}
+  .hero .hero-scroll-services{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;margin:0}
+}
+@media(max-width:760px){
+  /* On phones, avoid a reserved scrollbar gutter beside full-bleed content. Scrolling remains enabled. */
+  html{--mobile-header-height:48px;scroll-padding-top:calc(var(--mobile-header-height) + 12px);scrollbar-width:none;scrollbar-gutter:auto}
+  html::-webkit-scrollbar{display:none;width:0;height:0}
+  .header .header-inner{height:var(--mobile-header-height);padding-inline:16px;gap:8px}
+  .header .logo{min-width:0;gap:5px}
+  .header .logo.has-brand-logo{min-width:62px;justify-content:flex-start}
+  .header .brand-logo{height:40px;max-width:72px;transform:none}
+  .header .header-contact{gap:0;margin-left:auto}
+  .header .header-mobile-phone{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--border);border-radius:9px;color:var(--accent)}
+  .header .header-mobile-phone svg{width:19px;height:19px}
+  .header .header-book,.header .header-map,.header .header-phone-block{display:none}
+  .header .menu-toggle{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:9px;padding:0;line-height:1;font-size:18px}
+  .header .nav{top:var(--mobile-header-height);max-height:calc(100vh - var(--mobile-header-height));max-height:calc(100dvh - var(--mobile-header-height));overflow-y:auto}
+
+  .hero{--hero-overlap:clamp(26px,6.6vh,60px);--hero-overlap:clamp(26px,6.6svh,60px);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100vh;min-height:100svh;padding:var(--mobile-header-height) 0 0;background:var(--bg)}
+  .hero:before,.hero.has-photo:before{
+    position:relative;inset:auto;display:block;flex:none;
+    --hero-photo-height:max(220px,calc(60vh - 28.8px));--hero-photo-height:max(220px,calc(60svh - 28.8px));
+    width:100%;height:var(--hero-photo-height);min-height:220px;aspect-ratio:auto;max-height:none;
+    background-color:var(--bg);
+    background-image:linear-gradient(180deg,rgba(11,15,20,.34) 0%,rgba(11,15,20,.38) 60%,rgba(11,15,20,.62) 78%,rgba(11,15,20,.97) 89%,var(--bg) 100%),url('../assets/hero-mobile.webp');
+    /* Original 1672 × 941 photo: crop the upper 19.4% (sky) and keep the lower car and pavement. */
+    background-repeat:no-repeat;background-size:100% 100%,max(100%,calc(var(--hero-photo-height) * 2.205)) auto;background-position:center,center bottom;
+    pointer-events:none
+  }
+  .hero .hero-grid,.hero .photo-note{display:none}
+  .hero .hero-content{width:100%;max-width:580px;margin:calc(-1 * var(--hero-overlap)) auto 0;padding:0 20px 14px;z-index:1;flex:1 0 auto;min-height:calc(40vh - 19.2px);min-height:calc(40svh - 19.2px);display:flex;flex-direction:column;justify-content:flex-start;text-align:center}
+  .hero h1{max-width:none;font-size:clamp(22px,6.3vw,34px);line-height:1.22;letter-spacing:-.045em;text-wrap:initial}
+  .hero p{font-size:clamp(12px,3.55vw,15px);line-height:1.5;margin-top:10px}
+  .hero .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:20px auto 0;width:100%;max-width:250px;align-items:stretch}
+  .hero .actions .btn-outline{display:none}
+  .hero .actions .btn{width:100%;height:44px;min-height:44px;padding:9px 7px;font-size:clamp(12px,3.4vw,14px);gap:0;text-align:center;line-height:1.3;color:var(--text-muted);border:1px solid var(--border)}
+  .hero .actions .btn:not(.btn-outline){background:var(--accent);border-color:transparent;color:#07170b;border-radius:10px;font-weight:700;font-size:14px}
+  .hero .actions .btn:not(.btn-outline):hover{background:#5bcd73}
+  .hero .trust{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:none;margin-top:22px;align-items:start}
+  .hero .trust > div{padding-top:8px;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:stretch}
+  .hero .trust .trust-rating{display:flex;flex-direction:column;align-items:stretch;width:100%}
+  .hero .trust strong,.hero .trust .trust-rating strong{display:flex;align-items:center;justify-content:center;gap:4px;min-height:1.3em;font-size:clamp(12px,3.8vw,18px);line-height:1.3;letter-spacing:-.035em;white-space:nowrap}
+  .hero .trust span{display:block;font-size:clamp(10px,2.7vw,12px);line-height:1.35;margin-top:4px;min-height:2.7em;overflow-wrap:normal;text-align:center}
+  .hero .hero-scroll-services{margin:auto auto 0}
+  .hero .trust{margin-bottom:22px}
+  #contact .split{gap:28px}
+  #map .map-heading{gap:20px;margin-bottom:24px}
+  .footer .footer-inner{gap:18px 20px}
+  .footer .footer-social{gap:12px}
+  .footer .footer-social a{width:44px;height:44px}
+  .footer .footer-up{min-height:44px;padding:8px 4px}
+}
+@media(max-width:360px){
+  .header .header-inner{padding-inline:16px;gap:8px}
+  .header .logo.has-brand-logo{min-width:52px}
+  .hero .hero-content{padding-inline:16px}
+  .hero h1{font-size:clamp(21px,6.65vw,24px)}
+  .hero .trust{gap:7px}
+}
+
+/* On narrow or short displays the text may extend naturally: never clip content. */
+@media(max-width:760px) and (max-height:700px){.hero .hero-content{justify-content:flex-start}.hero .trust{margin-top:18px}.hero .actions{margin-top:18px}}
+
+/* Center mobile content actions, without moving navigation or map/gallery controls. */
+@media(max-width:760px){
+  main .btn{justify-content:center;text-align:center;max-width:100%;margin-inline:auto;align-self:center;justify-self:center}
+  main .actions,.service-page main .detail-actions{justify-content:center}
+  #about .about-panel > .btn,#contact .contact-intro > .btn,#map .map-heading > .map-link{align-self:center;margin-inline:auto}
+  #prices .price-contact{align-self:center;text-align:center;margin-inline:auto}
+  #reviews .reviews-footer .reviews-source-link{align-self:center;text-align:center;margin-inline:auto}
+  .service-page main .detail-price > .btn{justify-self:center;margin-inline:auto}
+  .service-page main .detail-back{display:flex;width:fit-content;max-width:100%;margin-inline:auto;justify-content:center;text-align:center}
+}
+
+/* Prevent mobile viewport expansion from overflowing descendants. Keep vertical
+   page scrolling and the intentionally scrollable price/gallery tracks intact. */
+@media(max-width:760px){
+  html{overflow-x:clip}
+  body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+  main,.footer{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+  main > section{max-width:100%;min-width:0}
+  main .container,.footer .container{width:100%;min-width:0}
+  .header .nav{white-space:normal;overflow-wrap:anywhere}
+  main h1,main h2,main h3,main p{overflow-wrap:break-word}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps > .step,#prices .price-heading > div,#map .map-heading > div{min-width:0;max-width:100%}
+  #contact .phone{max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+  .steps{gap:16px}
+  .step h3{font-size:14px;hyphens:auto;overflow-wrap:anywhere}
+  #contact .contact-box{padding-inline:18px}
+  #prices .price-card{padding-inline:18px}
+}
