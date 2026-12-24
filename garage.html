@@ -94,6 +94,10 @@
     .maintenance-dialog-head h2 { font-size: clamp(16px,3vw,22px); }
     .maintenance-dialog-head button { color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; width: 36px; height: 36px; font-size: 24px; flex-shrink: 0; }
     .maintenance-dialog > .condition-note { margin-top: 20px; }
+    @media(min-width: 761px) {
+      .garage-condition { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 32px; }
+      .garage-condition > * { grid-column: 1; min-width: 0; }
+    }
   </style>
 </head>
 <body>
