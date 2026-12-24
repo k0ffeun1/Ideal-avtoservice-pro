@@ -166,6 +166,13 @@
       .garage-car-photo { position: relative; width: 100%; min-height: 0; }
       .garage-car-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: right center; background: transparent; }
     }
+      @media(min-width:1280px) {
+      .garage-layout { align-items: stretch; }
+      .garage-sidebar { align-self: stretch; margin: 0; grid-template-rows: auto auto 1fr; gap: 20px; }
+      .garage-sidebar > .garage-side-card:last-child { display: flex; flex-direction: column; }
+      .garage-sidebar .garage-actions { flex: 1; grid-template-rows: repeat(4,minmax(0,1fr)); }
+      .garage-sidebar .garage-action { align-items: center; }
+    }
   </style>
 </head>
 <body>
