@@ -173,7 +173,8 @@
       .garage-sidebar .garage-actions { flex: 1; grid-template-rows: repeat(4,minmax(0,1fr)); }
       .garage-sidebar .garage-action { align-items: center; }
     }
-  </style>
+   .garage-switch-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}.garage-switch-head h2{flex:1;margin:0!important;font-size:18px}.garage-switch-head button{background:transparent;color:var(--accent);border:1px solid var(--border);border-radius:7px;width:28px;height:28px;flex-shrink:0;font-size:20px}.garage-switch-body{display:flex;flex-direction:column;flex:1;gap:8px;min-height:260px}.garage-switch-body[hidden]{display:none!important}.garage-switch-body .maintenance-open{margin-top:auto}.garage-switch-body .condition-note{margin:0}.garage-switch-body .visit-works{margin:4px 0}.garage-switch-stat{font-size:28px;font-weight:700}.garage-switch-chart{height:72px;display:flex;align-items:end;gap:5px}.garage-switch-chart i{flex:1;background:#43B75D;border-radius:3px 3px 0 0}.garage-switch-caption{font-size:12px;color:var(--text-muted)}
+</style>
 </head>
 <body>
   <main class="container garage-page">
@@ -269,5 +270,29 @@ document.querySelectorAll('.garage-sidebar [data-demo]').forEach(button => butto
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 })();
 </script>
-</body>
+<script>
+(()=> {
+const row=(a,b)=>'<div class="visit-row"><span>'+a+'</span><strong>'+b+'</strong></div>';
+const btn=(label)=>'<button type="button" class="maintenance-open" data-detail="'+label+'">'+label+' <span>›</span></button>';
+const chart='<div class="garage-switch-chart">'+[3,3,42,3,65,3,35,3,27,3,3,45].map(n=>'<i style="height:'+n+'px"></i>').join('')+'</div><p class="garage-switch-caption">Янв — Дек 2026</p>';
+const options=[
+['Расходы на автомобиль','<p class="garage-switch-caption">За 2026 год</p><div class="garage-switch-stat">48 500 ₽</div>'+chart+row('Работы','18 500 ₽')+row('Запчасти и материалы','30 000 ₽')+btn('Подробная статистика')],
+['Действующие гарантии',row('Ремонт подвески','24.03.2027')+row('Замена генератора','15.08.2027')+row('Ступичный подшипник','12.09.2027')+btn('Все гарантии')],
+['Мои привилегии','<p class="garage-switch-caption">Персональная скидка</p><div class="garage-switch-stat">7%</div>'+row('Бонусы','2 450')+row('До следующего уровня','75%')+'<div class="condition-track"><div class="condition-fill" style="width:75%;background:#43B75D"></div></div>'+btn('Мои привилегии')],
+['Динамика пробега','<div class="garage-switch-stat">87 500 км</div><p class="garage-switch-caption">+17 500 км за год</p><svg viewBox="0 0 300 75" width="100%" height="75"><path d="M5 68 L75 54 L150 39 L225 25 L295 5" fill="none" stroke="#43B75D" stroke-width="3"/></svg>'+row('Средний пробег в месяц','1 458 км')+btn('История пробега')],
+['Паспорт обслуживания',row('Посещений','12')+row('Выполненные работы','34')+row('Всего расходов','148 500 ₽')+row('Обслуживается в Идеале','3 года')+btn('Сервисная книжка')]
+];
+const panels=[document.querySelector('.garage-visit'),document.querySelector('.garage-maintenance')];
+const originals=panels.map(p=>{const h=p.querySelector('h2');const title=h.textContent;h.remove();const body=document.createElement('div');body.className='garage-switch-body';while(p.firstChild)body.append(p.firstChild);return {title,body};});
+const dialog=document.createElement('dialog');dialog.className='maintenance-dialog';dialog.innerHTML='<div class="maintenance-dialog-head"><h2></h2><button type="button" aria-label="Закрыть">×</button></div><div class="garage-switch-details"></div><p class="condition-note">Демонстрационные данные. Интеграция пока не подключена.</p>';document.body.append(dialog);dialog.querySelector('button').onclick=()=>dialog.close();
+panels.forEach((p,i)=>{
+const head=document.createElement('div');head.className='garage-switch-head';head.innerHTML='<h2 aria-live="polite"></h2><button type="button" aria-label="Предыдущий вариант">‹</button><button type="button" aria-label="Следующий вариант">›</button>';p.append(head);
+const variants=[originals[i],{title:originals[1-i].title,body:originals[1-i].body.cloneNode(true)},...options.map(([title,html])=>{const body=document.createElement('div');body.className='garage-switch-body';body.innerHTML=html;return {title,body};})];
+variants[1].body.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));const otherButton=variants[1].body.querySelector('button');if(otherButton)otherButton.onclick=()=>document.getElementById(i===0?'maintenance-dialog':'history-dialog').showModal();
+let index=0;variants.forEach(v=>{p.append(v.body);v.body.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{dialog.querySelector('h2').textContent=b.dataset.detail;const copy=v.body.cloneNode(true);copy.querySelectorAll('button').forEach(x=>x.remove());dialog.querySelector('.garage-switch-details').replaceChildren(copy);dialog.showModal();});});
+function render(){head.querySelector('h2').textContent=variants[index].title;variants.forEach((v,j)=>v.body.hidden=j!==index);}
+const buttons=head.querySelectorAll('button');buttons[0].onclick=()=>{index=(index+variants.length-1)%variants.length;render();};buttons[1].onclick=()=>{index=(index+1)%variants.length;render();};render();
+});
+})();
+</script></body>
 </html>
