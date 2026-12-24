@@ -189,6 +189,10 @@
       .garage-switch-head { margin-bottom: 16px; }
       .garage-sidebar { gap: 24px; }
     }
+ .garage-side-card .garage-offer-value { color:#43B75D;font-size:28px;font-weight:700;line-height:1.2;margin:0 0 5px; }
+.garage-offer .garage-offer-date { font-size:11px;margin-top:5px; }
+.garage-offer h2 { margin-bottom:8px; }
+@media(min-width:1280px){ .garage-sidebar { grid-template-rows:repeat(4,auto);align-content:space-between;gap:12px; } .garage-sidebar .garage-side-card { padding:14px 20px; } }
 </style>
 </head>
 <body>
@@ -208,7 +212,7 @@
     <aside class="garage-sidebar" aria-label="Услуги автосервиса">
       <div class="garage-side-card"><h2>Ближайшее ТО</h2><p class="side-distance">2 500 км</p><p>Замена моторного масла и фильтров</p><button class="btn" type="button" data-demo="Запись в сервис пока недоступна в демонстрационной версии.">Записаться в сервис</button></div>
       <div class="garage-side-card"><h2>Мои записи</h2><p>Нет активных записей</p></div>
-      <div class="garage-side-card"><h2>Быстрые действия</h2><div class="garage-actions">
+      <div class="garage-side-card garage-offer"><h2>Персональное предложение</h2><p class="garage-offer-value">−10%</p><p>На следующее техническое обслуживание</p><p class="garage-offer-date">До 31 января 2027</p></div><div class="garage-side-card"><h2>Быстрые действия</h2><div class="garage-actions">
         <button class="garage-action" type="button" data-demo="История ремонтов пока не подключена."><span aria-hidden="true">↺</span>История ремонтов<span aria-hidden="true">›</span></button>
         <button class="garage-action" type="button" data-demo="Заказ-наряды пока не подключены."><span aria-hidden="true">▤</span>Заказ-наряды<span aria-hidden="true">›</span></button>
         <button class="garage-action" type="button" data-demo="Нет активного ремонта в демонстрационной версии."><span aria-hidden="true">⚙</span>Статус ремонта<span aria-hidden="true">›</span></button>
