@@ -25,8 +25,8 @@
     .garage-field { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
     .garage-field dt { color: var(--text-muted); flex-shrink: 0; font-size: 12px; }
     .garage-field dd { margin: 0; text-align: right; overflow-wrap: anywhere; min-width: 0; }
-    .garage-car-title { font-size: 22px; margin-top: 18px; }
-    .garage-plate { display: inline-block; background: var(--text); color: var(--bg); border-radius: 5px; padding: 4px 10px; margin-top: 12px; font-weight: 700; }
+    .garage-car-title { font-size: clamp(28px, 4vw, 40px); margin: 0; }
+    .garage-plate { display: inline-block; background: var(--text); color: var(--bg); border-radius: 5px; padding: 6px 14px; margin-top: 14px; font-weight: 700; font-size: 19px; }
     .garage-demo { color: var(--text-muted); font-size: 12px; margin-bottom: 24px; }
     .garage-client-name { color: var(--text-muted); font-size: clamp(15px, 2vw, 18px); }
     .garage-fields { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 32px; }
@@ -35,6 +35,7 @@
     .garage-car-photo { margin: 0; min-width: 0; }
     .garage-car-photo img { display: block; width: 100%; height: 174px; object-fit: cover; object-position: center; border-radius: 12px; }
     @media(max-width: 760px) { .garage-car-top { grid-template-columns: 1fr; gap: 16px; } .garage-car-photo img { height: auto; aspect-ratio: 2/1; } }
+    .garage-car-top > div { text-align: center; min-width: 0; }
   </style>
 </head>
 <body>
@@ -43,7 +44,7 @@
     <p class="garage-client-name">Иванов Александр Сергеевич</p>
     <article class="garage-grid" aria-label="Карточка автомобиля">
       <div class="client-card" aria-labelledby="car-name">
-        <div class="garage-car-top"><div><div class="client-heading"><div class="client-avatar" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 2-6h10l2 6M3 18v2m18-2v2M3 11h18v7H3zM7 14h1m8 0h1"/></svg></div><h2>Мой автомобиль</h2></div>
+        <div class="garage-car-top"><div>
         <h3 class="garage-car-title" id="car-name">Toyota Camry</h3>
         <div class="garage-plate">А 123 АА | 13</div></div><figure class="garage-car-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/2020_Toyota_Camry_S-Edition_front.jpg?width=960" alt="Чёрная Toyota Camry — демонстрационная фотография" width="960" height="516"></figure></div>
         <dl class="garage-fields"><div class="garage-field"><dt>Год выпуска</dt><dd>2019</dd></div><div class="garage-field"><dt>VIN</dt><dd>DEMO0000000000001</dd></div><div class="garage-field"><dt>Пробег</dt><dd>87 500 км</dd></div><div class="garage-field"><dt>Двигатель</dt><dd>2.5 л · 181 л.с.</dd></div><div class="garage-field"><dt>Топливо</dt><dd>Бензин</dd></div><div class="garage-field"><dt>КПП</dt><dd>Автоматическая</dd></div><div class="garage-field"><dt>Привод</dt><dd>Передний</dd></div><div class="garage-field"><dt>Цвет</dt><dd>Чёрный</dd></div><div class="garage-field"><dt>Последнее ТО</dt><dd>80 000 км</dd></div><div class="garage-field"><dt>Следующее ТО</dt><dd>90 000 км</dd></div></dl>
