@@ -137,6 +137,9 @@
       .garage-sidebar { gap:12px; }
       .garage-side-card { padding:16px 20px; }
     }
+    /* Preserve the original photo proportions without letterboxing. */
+    .garage-car-top { min-height: 0; }
+    .garage-car-photo img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; background: transparent; }
   </style>
 </head>
 <body>
