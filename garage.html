@@ -20,7 +20,7 @@
     .client-detail { display: flex; align-items: center; gap: 12px; font-size: 14px; }
     .client-detail svg { width: 19px; height: 19px; flex-shrink: 0; color: var(--text-muted); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .client-detail:last-child { color: var(--text-muted); font-size: 12px; }
-    .garage-grid { max-width: 920px; margin: 24px 0; padding: clamp(18px, 3vw, 26px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);  padding-bottom: calc(clamp(18px, 3vw, 26px) + 170px); }
+    .garage-grid { max-width: 920px; margin: 24px 0; padding: clamp(18px, 3vw, 26px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);  }
     .garage-fields { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--border); display: grid; gap: 12px; }
     .garage-field { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
     .garage-field dt { color: var(--text-muted); flex-shrink: 0; font-size: 12px; }
@@ -38,6 +38,14 @@
     .garage-car-top > div { text-align: center; min-width: 0; display: flex; flex-direction: column; align-items: center; }
     .garage-car-top .garage-plate { align-self: flex-end; }
     .garage-car-top { min-height: 260px; }
+    .garage-condition { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .garage-condition h2 { font-size: 19px; margin-bottom: 18px; }
+    .condition-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 32px; }
+    .condition-label { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; flex-wrap: wrap; }
+    .condition-track { height: 7px; background: var(--border); border-radius: 8px; overflow: hidden; margin-top: 8px; }
+    .condition-fill { height: 100%; border-radius: inherit; background: var(--accent); }
+    .condition-note { color: var(--text-muted); font-size: 11px; margin-top: 5px; }
+    @media(max-width:760px) { .condition-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -51,6 +59,7 @@
         <div class="garage-plate">А 123 АА | 13</div></div><figure class="garage-car-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/2020_Toyota_Camry_S-Edition_front.jpg?width=960" alt="Чёрная Toyota Camry — демонстрационная фотография" width="960" height="516"></figure></div>
         <dl class="garage-fields"><div class="garage-field"><dt>Год выпуска</dt><dd>2019</dd></div><div class="garage-field"><dt>VIN</dt><dd>DEMO0000000000001</dd></div><div class="garage-field"><dt>Пробег</dt><dd>87 500 км</dd></div><div class="garage-field"><dt>Двигатель</dt><dd>2.5 л · 181 л.с.</dd></div><div class="garage-field"><dt>Топливо</dt><dd>Бензин</dd></div><div class="garage-field"><dt>КПП</dt><dd>Автоматическая</dd></div><div class="garage-field"><dt>Привод</dt><dd>Передний</dd></div><div class="garage-field"><dt>Цвет</dt><dd>Чёрный</dd></div><div class="garage-field"><dt>Последнее ТО</dt><dd>80 000 км</dd></div><div class="garage-field"><dt>Следующее ТО</dt><dd>90 000 км</dd></div></dl>
       </div>
+      <div class="garage-condition"><h2>Состояние автомобиля</h2><div class="condition-grid"><div><div class="condition-label"><span>Моторное масло</span><span style="color:#E6B34E">25% · 2 500 км</span></div><div class="condition-track" role="meter" aria-label="Моторное масло" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><div class="condition-fill" style="width:25%;background:#E6B34E"></div></div><p class="condition-note">Остаток интервала по пробегу</p></div><div><div class="condition-label"><span>Масляный фильтр</span><span style="color:#E6B34E">25% · 2 500 км</span></div><div class="condition-track" role="meter" aria-label="Масляный фильтр" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><div class="condition-fill" style="width:25%;background:#E6B34E"></div></div><p class="condition-note">По интервалу замены</p></div><div><div class="condition-label"><span>Тормозные колодки</span><span style="color:#43B75D">70%</span></div><div class="condition-track" role="meter" aria-label="Тормозные колодки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><div class="condition-fill" style="width:70%;background:#43B75D"></div></div><p class="condition-note">Пример оценки мастера после замера</p></div><div><div class="condition-label"><span>Воздушный фильтр</span><span style="color:#98A4B3">Нет данных</span></div><div class="condition-track" aria-hidden="true"></div><p class="condition-note">Необходим осмотр</p></div><div><div class="condition-label"><span>Тормозные диски</span><span style="color:#98A4B3">Нет данных</span></div><div class="condition-track" aria-hidden="true"></div><p class="condition-note">Необходим замер толщины</p></div><div><div class="condition-label"><span>Тормозная жидкость</span><span style="color:#E6B34E">Требуется проверка</span></div><div class="condition-track" aria-hidden="true"></div><p class="condition-note">Нет даты замены и результатов теста</p></div></div><p class="condition-note" style="margin-top:18px">Демонстрационные показатели. Не являются результатами диагностики.</p></div>
     </article>
     <p class="garage-demo">Демонстрационные данные</p>
   </main>
