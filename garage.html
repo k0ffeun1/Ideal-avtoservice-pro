@@ -64,12 +64,34 @@
       .condition-note { margin-top: 3px; }
       .garage-demo { margin-bottom: 8px; }
     }
+    .garage-layout { display: grid; grid-template-columns: minmax(0,920px); gap: 20px; align-items: start; }
+    .garage-sidebar { display: grid; gap: 16px; min-width: 0; margin: 24px 0; }
+    .garage-side-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; min-width: 0; }
+    .garage-side-card h2 { font-size: 15px; margin-bottom: 12px; }
+    .garage-side-card p { font-size: 13px; color: var(--text-muted); }
+    .garage-side-card .side-distance { font-size: 28px; color: #E6B34E; font-weight: 700; margin-bottom: 6px; }
+    .garage-side-card .btn { width: 100%; margin-top: 16px; padding: 10px; }
+    .garage-actions { display: grid; gap: 0; }
+    .garage-action { display: flex; align-items: center; gap: 10px; text-align: left; background: transparent; color: var(--text); border: 0; border-bottom: 1px solid var(--border); padding: 12px 0; font-size: 13px; }
+    .garage-action:last-child { border-bottom: 0; }
+    .garage-action span:first-child { color: var(--accent); font-size: 18px; width: 22px; text-align: center; }
+    .garage-action span:last-child { margin-left: auto; color: var(--text-muted); }
+    .garage-action:hover { color: var(--accent); }
+    .garage-side-message { margin-top: 10px; }
+    @media(min-width: 1280px) {
+      .garage-page { max-width: 1308px; }
+      .garage-layout { grid-template-columns: minmax(0,920px) minmax(0,300px); gap: 24px; }
+      .garage-sidebar { margin-top: 16px; }
+    }
+    @media(max-width: 1279px) { .garage-sidebar { margin-top: 0; grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media(max-width: 760px) { .garage-sidebar { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <main class="container garage-page">
     <h1 class="section-title">Мой гараж</h1>
     <p class="garage-client-name">Иванов Александр Сергеевич</p>
+    <div class="garage-layout">
     <article class="garage-grid" aria-label="Карточка автомобиля">
       <div class="client-card" aria-labelledby="car-name">
         <div class="garage-car-top"><div>
@@ -79,6 +101,17 @@
       </div>
       <div class="garage-condition"><h2>Регламент обслуживания</h2><div class="condition-grid" id="maintenance-grid"></div><p class="condition-note" style="margin-top:18px">Демонстрационные интервалы, не заводской регламент. Шкалы показывают остаток интервала до обслуживания, а не физический износ.</p></div>
     </article>
+    <aside class="garage-sidebar" aria-label="Услуги автосервиса">
+      <div class="garage-side-card"><h2>Ближайшее ТО</h2><p class="side-distance">2 500 км</p><p>Замена моторного масла и фильтров</p><button class="btn" type="button" data-demo="Запись в сервис пока недоступна в демонстрационной версии.">Записаться в сервис</button></div>
+      <div class="garage-side-card"><h2>Мои записи</h2><p>Нет активных записей</p></div>
+      <div class="garage-side-card"><h2>Быстрые действия</h2><div class="garage-actions">
+        <button class="garage-action" type="button" data-demo="История ремонтов пока не подключена."><span aria-hidden="true">↺</span>История ремонтов<span aria-hidden="true">›</span></button>
+        <button class="garage-action" type="button" data-demo="Заказ-наряды пока не подключены."><span aria-hidden="true">▤</span>Заказ-наряды<span aria-hidden="true">›</span></button>
+        <button class="garage-action" type="button" data-demo="Нет активного ремонта в демонстрационной версии."><span aria-hidden="true">⚙</span>Статус ремонта<span aria-hidden="true">›</span></button>
+        <button class="garage-action" type="button" data-demo="Связь с сервисом пока не подключена."><span aria-hidden="true">✉</span>Связаться с сервисом<span aria-hidden="true">›</span></button>
+      </div><p class="garage-side-message" role="status"></p></div>
+    </aside>
+    </div>
     <p class="garage-demo">Демонстрационные данные</p>
   </main>
 <script>
@@ -123,6 +156,11 @@
     grid.append(node);
   }
 })();
+</script>
+<script>
+document.querySelectorAll('.garage-sidebar [data-demo]').forEach(button => button.addEventListener('click', () => {
+  document.querySelector('.garage-side-message').textContent = button.dataset.demo;
+}));
 </script>
 </body>
 </html>
