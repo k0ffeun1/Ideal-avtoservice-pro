@@ -59,9 +59,52 @@
         <div class="garage-plate">А 123 АА | 13</div></div><figure class="garage-car-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/2020_Toyota_Camry_S-Edition_front.jpg?width=960" alt="Чёрная Toyota Camry — демонстрационная фотография" width="960" height="516"></figure></div>
         <dl class="garage-fields"><div class="garage-field"><dt>Год выпуска</dt><dd>2019</dd></div><div class="garage-field"><dt>VIN</dt><dd>DEMO0000000000001</dd></div><div class="garage-field"><dt>Пробег</dt><dd>87 500 км</dd></div><div class="garage-field"><dt>Двигатель</dt><dd>2.5 л · 181 л.с.</dd></div><div class="garage-field"><dt>Топливо</dt><dd>Бензин</dd></div><div class="garage-field"><dt>КПП</dt><dd>Автоматическая</dd></div><div class="garage-field"><dt>Привод</dt><dd>Передний</dd></div><div class="garage-field"><dt>Цвет</dt><dd>Чёрный</dd></div><div class="garage-field"><dt>Последнее ТО</dt><dd>80 000 км</dd></div><div class="garage-field"><dt>Следующее ТО</dt><dd>90 000 км</dd></div></dl>
       </div>
-      <div class="garage-condition"><h2>Состояние автомобиля</h2><div class="condition-grid"><div><div class="condition-label"><span>Моторное масло</span><span style="color:#E6B34E">25% · 2 500 км</span></div><div class="condition-track" role="meter" aria-label="Моторное масло" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><div class="condition-fill" style="width:25%;background:#E6B34E"></div></div><p class="condition-note">Остаток интервала по пробегу</p></div><div><div class="condition-label"><span>Масляный фильтр</span><span style="color:#E6B34E">25% · 2 500 км</span></div><div class="condition-track" role="meter" aria-label="Масляный фильтр" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><div class="condition-fill" style="width:25%;background:#E6B34E"></div></div><p class="condition-note">По интервалу замены</p></div><div><div class="condition-label"><span>Тормозные колодки</span><span style="color:#43B75D">70%</span></div><div class="condition-track" role="meter" aria-label="Тормозные колодки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><div class="condition-fill" style="width:70%;background:#43B75D"></div></div><p class="condition-note">Пример оценки мастера после замера</p></div><div><div class="condition-label"><span>Воздушный фильтр</span><span style="color:#98A4B3">Нет данных</span></div><div class="condition-track" aria-hidden="true"></div><p class="condition-note">Необходим осмотр</p></div><div><div class="condition-label"><span>Тормозные диски</span><span style="color:#98A4B3">Нет данных</span></div><div class="condition-track" aria-hidden="true"></div><p class="condition-note">Необходим замер толщины</p></div><div><div class="condition-label"><span>Тормозная жидкость</span><span style="color:#E6B34E">Требуется проверка</span></div><div class="condition-track" aria-hidden="true"></div><p class="condition-note">Нет даты замены и результатов теста</p></div></div><p class="condition-note" style="margin-top:18px">Демонстрационные показатели. Не являются результатами диагностики.</p></div>
+      <div class="garage-condition"><h2>Регламент обслуживания</h2><div class="condition-grid" id="maintenance-grid"></div><p class="condition-note" style="margin-top:18px">Демонстрационные интервалы, не заводской регламент. Шкалы показывают остаток интервала до обслуживания, а не физический износ.</p></div>
     </article>
     <p class="garage-demo">Демонстрационные данные</p>
   </main>
+<script>
+(() => {
+  const mileage = 87500;
+  const today = new Date();
+  const items = [
+    {name:'Моторное масло', lastKm:80000, km:10000, lastDate:'2026-09-24', months:12},
+    {name:'Масляный фильтр', lastKm:80000, km:10000},
+    {name:'Воздушный фильтр', lastKm:70000, km:30000},
+    {name:'Салонный фильтр', lastKm:75000, km:15000, lastDate:'2026-06-24', months:12},
+    {name:'Масло в КПП', lastKm:60000, km:60000},
+    {name:'Свечи зажигания', lastKm:60000, km:90000},
+    {name:'Антифриз', lastKm:60000, km:90000, lastDate:'2025-12-24', months:60},
+    {name:'Тормозная жидкость', lastDate:'2025-12-24', months:24}
+  ];
+  const fmt = n => new Intl.NumberFormat('ru-RU').format(n);
+  const dateFmt = d => new Intl.DateTimeFormat('ru-RU').format(d);
+  const clamp = n => Math.max(0, Math.min(100,n));
+  const grid = document.getElementById('maintenance-grid');
+  for (const item of items) {
+    const limits = [], notes = [];
+    if (item.km && item.lastKm != null) {
+      const due = item.lastKm + item.km, remaining = due - mileage;
+      limits.push({percent:remaining/item.km*100, text:remaining<=0?'Срок наступил':fmt(remaining)+' км'});
+      notes.push('До '+fmt(due)+' км');
+    }
+    if (item.months && item.lastDate) {
+      const last = new Date(item.lastDate+'T00:00:00'), due = new Date(last);
+      due.setDate(1); due.setMonth(due.getMonth()+item.months);
+      const maxDay = new Date(due.getFullYear(),due.getMonth()+1,0).getDate();
+      due.setDate(Math.min(last.getDate(),maxDay));
+      const days = Math.ceil((due-today)/86400000);
+      limits.push({percent:(due-today)/(due-last)*100,text:days<=0?'Срок наступил':fmt(days)+' дн.'});
+      notes.push('До '+dateFmt(due));
+    }
+    const limiting = limits.sort((a,b)=>a.percent-b.percent)[0];
+    const p = Math.round(clamp(limiting.percent));
+    const color = limiting.percent<=0?'#E35B5B':p<=25?'#E6B34E':'#43B75D';
+    const node = document.createElement('div');
+    node.innerHTML = '<div class="condition-label"><span>'+item.name+'</span><span style="color:'+color+'">'+p+'% · '+limiting.text+'</span></div><div class="condition-track" role="meter" aria-label="'+item.name+' — остаток интервала" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'"><div class="condition-fill" style="width:'+p+'%;background:'+color+'"></div></div><p class="condition-note">'+notes.join(' или ')+'</p>';
+    grid.append(node);
+  }
+})();
+</script>
 </body>
 </html>
