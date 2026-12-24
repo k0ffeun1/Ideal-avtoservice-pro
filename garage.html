@@ -50,6 +50,20 @@
     .garage-car-summary { color: var(--text-muted); font-size: 13px; margin-top: 3px; }
     .garage-car-mileage { margin-top: 9px; font-size: 20px; font-weight: 700; color: var(--accent); }
     .garage-car-mileage span { font-size: 13px; font-weight: 500; }
+    @media(min-width: 1000px) {
+      .garage-page { padding-top: clamp(16px, 2.5vh, 28px); }
+      .garage-page > .section-title { margin-bottom: 6px; }
+      .garage-grid { margin-top: 16px; margin-bottom: 10px; padding: 20px 26px; }
+      .garage-car-top { min-height: 190px; }
+      .garage-car-photo img { height: 190px; object-fit: contain; background: var(--bg); }
+      .garage-fields { margin-top: 14px; padding-top: 12px; gap: 6px 32px; }
+      .garage-condition { margin-top: 16px; padding-top: 14px; }
+      .garage-condition h2 { margin-bottom: 12px; }
+      .condition-grid { gap: 10px 32px; }
+      .condition-track { margin-top: 5px; }
+      .condition-note { margin-top: 3px; }
+      .garage-demo { margin-bottom: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -61,7 +75,7 @@
         <div class="garage-car-top"><div>
         <h3 class="garage-car-title" id="car-name">Toyota Camry</h3>
         <div class="garage-plate">А 123 АА | 13</div><p class="garage-car-trim">2019 · Elegance</p><p class="garage-car-summary">2.5 л · 181 л.с. · АКПП</p><p class="garage-car-mileage">87 500 <span>км</span></p></div><figure class="garage-car-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/2020_Toyota_Camry_S-Edition_front.jpg?width=960" alt="Чёрная Toyota Camry — демонстрационная фотография" width="960" height="516"></figure></div>
-        <dl class="garage-fields"><div class="garage-field"><dt>Год выпуска</dt><dd>2019</dd></div><div class="garage-field"><dt>VIN</dt><dd>DEMO0000000000001</dd></div><div class="garage-field"><dt>Пробег</dt><dd>87 500 км</dd></div><div class="garage-field"><dt>Двигатель</dt><dd>2.5 л · 181 л.с.</dd></div><div class="garage-field"><dt>Топливо</dt><dd>Бензин</dd></div><div class="garage-field"><dt>КПП</dt><dd>Автоматическая</dd></div><div class="garage-field"><dt>Привод</dt><dd>Передний</dd></div><div class="garage-field"><dt>Цвет</dt><dd>Чёрный</dd></div><div class="garage-field"><dt>Последнее ТО</dt><dd>80 000 км</dd></div><div class="garage-field"><dt>Следующее ТО</dt><dd>90 000 км</dd></div></dl>
+        <dl class="garage-fields"><div class="garage-field"><dt>VIN</dt><dd>DEMO0000000000001</dd></div><div class="garage-field"><dt>Топливо</dt><dd>Бензин</dd></div><div class="garage-field"><dt>Привод</dt><dd>Передний</dd></div><div class="garage-field"><dt>Цвет</dt><dd>Чёрный</dd></div><div class="garage-field"><dt>Последнее ТО</dt><dd>80 000 км</dd></div><div class="garage-field"><dt>Следующее ТО</dt><dd>90 000 км</dd></div></dl>
       </div>
       <div class="garage-condition"><h2>Регламент обслуживания</h2><div class="condition-grid" id="maintenance-grid"></div><p class="condition-note" style="margin-top:18px">Демонстрационные интервалы, не заводской регламент. Шкалы показывают остаток интервала до обслуживания, а не физический износ.</p></div>
     </article>
