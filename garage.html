@@ -33,9 +33,11 @@
     @media(max-width: 760px) { .garage-fields { grid-template-columns: 1fr; } }
     .garage-car-top { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
     .garage-car-photo { margin: 0; min-width: 0; }
-    .garage-car-photo img { display: block; width: 100%; height: 174px; object-fit: cover; object-position: center; border-radius: 12px; }
+    .garage-car-photo img { display: block; width: 100%; height: 260px; object-fit: cover; object-position: center; border-radius: 12px; }
     @media(max-width: 760px) { .garage-car-top { grid-template-columns: 1fr; gap: 16px; } .garage-car-photo img { height: auto; aspect-ratio: 2/1; } }
-    .garage-car-top > div { text-align: center; min-width: 0; }
+    .garage-car-top > div { text-align: center; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+    .garage-car-top .garage-plate { align-self: flex-end; }
+    .garage-car-top { min-height: 260px; }
   </style>
 </head>
 <body>
