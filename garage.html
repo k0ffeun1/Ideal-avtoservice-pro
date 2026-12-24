@@ -195,6 +195,7 @@
 @media(min-width:1280px){ .garage-sidebar { grid-template-rows:repeat(4,auto);align-content:space-between;gap:12px; } .garage-sidebar .garage-side-card { padding:14px 20px; } }
  .warranty-summary{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(67,183,93,.07);border-radius:8px;color:#43B75D;font-size:13px}.warranty-summary strong{font-size:24px;line-height:1}.warranty-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}.warranty-check{display:grid;place-items:center;width:30px;height:30px;flex-shrink:0;border-radius:50%;background:rgba(67,183,93,.12);color:#43B75D;font-size:18px}.warranty-row div{flex:1;min-width:0}.warranty-row strong{font-weight:600}.warranty-row small{display:block;color:#43B75D;font-size:11px;margin-top:2px}.warranty-row time{font-size:12px;white-space:nowrap;color:var(--text-muted)}
  .plan-timeline{display:flex!important;flex-direction:column;gap:0!important;margin-bottom:8px}.plan-stage{position:relative;padding:0 0 12px 20px;margin-left:5px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:3px;font-size:13px}.plan-stage:before{content:'';position:absolute;left:-5px;top:5px;width:9px;height:9px;border-radius:50%;background:#43B75D}.plan-stage:first-child:before{background:#E6B34E}.plan-mileage{color:#43B75D;font-size:15px}.plan-stage:first-child .plan-mileage{color:#E6B34E}.plan-stage:nth-last-child(2){border-color:transparent;padding-bottom:4px}.plan-note,.plan-journal p{font-size:12px;color:var(--text-muted);margin:3px 0}.plan-journal{padding:10px 0;border-bottom:1px solid var(--border)}
+ .visit-more{border:0;background:transparent;color:#43B75D;text-align:left;padding:0;font-size:12px;cursor:pointer;line-height:1.2}.visit-works:has(.visit-more){gap:5px;padding:7px 0}.visit-works .visit-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#history-dialog{max-height:85dvh;overflow-y:auto}#history-dialog .visit-row span{white-space:normal;overflow:visible}
 </style>
 </head>
 <body>
@@ -289,13 +290,27 @@ const options=[
 ['Динамика пробега','<div class="garage-switch-stat">87 500 км</div><p class="garage-switch-caption">+17 500 км за год</p><svg viewBox="0 0 300 75" width="100%" height="75"><path d="M5 68 L75 54 L150 39 L225 25 L295 5" fill="none" stroke="#43B75D" stroke-width="3"/></svg>'+row('Средний пробег в месяц','1 458 км')+btn('История пробега')],
 ['Паспорт обслуживания',row('Посещений','12')+row('Выполненные работы','34')+row('Всего расходов','148 500 ₽')+row('Обслуживается в Идеале','3 года')+btn('Сервисная книжка')]
 ];
+const visitPanel=document.querySelector('.garage-visit');
+const visitList=visitPanel.querySelector('.visit-works');
+const historyDialog=document.getElementById('history-dialog');
+const visitItems=Array.from(visitList.children);
+const visitSum=visitItems.reduce((sum,el)=>sum+Number(el.querySelector('strong').textContent.replace(/[^0-9]/g,'')),0);
+const totalLabel=visitSum.toLocaleString('ru-RU')+' ₽';
+visitPanel.querySelector('.visit-total strong:last-child').textContent=totalLabel;
+historyDialog.querySelector('.visit-total strong:last-child').textContent=totalLabel;
+historyDialog.querySelector('.visit-works').replaceChildren(...visitItems.map(el=>el.cloneNode(true)));
+if(visitItems.length>4){
+  visitList.replaceChildren(...visitItems.slice(0,4));
+  const more=document.createElement('button');more.type='button';more.className='visit-more';more.textContent='Ещё '+(visitItems.length-4)+' поз. · Все работы ›';visitList.append(more);
+}
+document.addEventListener('click',event=>{if(event.target.closest('.visit-more'))historyDialog.showModal();});
 const panels=[document.querySelector('.garage-visit'),document.querySelector('.garage-maintenance')];
 const originals=panels.map(p=>{const h=p.querySelector('h2');const title=h.textContent;h.remove();const body=document.createElement('div');body.className='garage-switch-body';while(p.firstChild)body.append(p.firstChild);return {title,body};});
 const dialog=document.createElement('dialog');dialog.className='maintenance-dialog';dialog.innerHTML='<div class="maintenance-dialog-head"><h2></h2><button type="button" aria-label="Закрыть">×</button></div><div class="garage-switch-details"></div>';document.body.append(dialog);dialog.querySelector('button').onclick=()=>dialog.close();
 panels.forEach((p,i)=>{
 const head=document.createElement('div');head.className='garage-switch-head';head.innerHTML='<h2 aria-live="polite"></h2><button type="button" aria-label="Предыдущий вариант"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" aria-label="Следующий вариант"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>';p.append(head);
 const variants=[originals[i],{title:originals[1-i].title,body:originals[1-i].body.cloneNode(true)},...options.map(([title,html])=>{const body=document.createElement('div');body.className='garage-switch-body';body.innerHTML=html;return {title,body};})];
-variants[1].body.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));const otherButton=variants[1].body.querySelector('button');if(otherButton)otherButton.onclick=()=>document.getElementById(i===0?'maintenance-dialog':'history-dialog').showModal();
+variants[1].body.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));const otherButton=variants[1].body.querySelector('.maintenance-open');if(otherButton)otherButton.onclick=()=>document.getElementById(i===0?'maintenance-dialog':'history-dialog').showModal();
 let index=0;variants.forEach(v=>{p.append(v.body);v.body.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{dialog.querySelector('h2').textContent=b.dataset.detail;const copy=v.body.cloneNode(true);copy.querySelectorAll('button').forEach(x=>x.remove());dialog.querySelector('.garage-switch-details').replaceChildren(copy);dialog.showModal();});});
 function render(){head.querySelector('h2').textContent=variants[index].title;variants.forEach((v,j)=>v.body.hidden=j!==index);}
 const buttons=head.querySelectorAll('button');buttons[0].onclick=()=>{index=(index+variants.length-1)%variants.length;render();};buttons[1].onclick=()=>{index=(index+1)%variants.length;render();};render();
