@@ -194,6 +194,7 @@
 .garage-offer h2 { margin-bottom:8px; }
 @media(min-width:1280px){ .garage-sidebar { grid-template-rows:repeat(4,auto);align-content:space-between;gap:12px; } .garage-sidebar .garage-side-card { padding:14px 20px; } }
  .warranty-summary{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(67,183,93,.07);border-radius:8px;color:#43B75D;font-size:13px}.warranty-summary strong{font-size:24px;line-height:1}.warranty-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}.warranty-check{display:grid;place-items:center;width:30px;height:30px;flex-shrink:0;border-radius:50%;background:rgba(67,183,93,.12);color:#43B75D;font-size:18px}.warranty-row div{flex:1;min-width:0}.warranty-row strong{font-weight:600}.warranty-row small{display:block;color:#43B75D;font-size:11px;margin-top:2px}.warranty-row time{font-size:12px;white-space:nowrap;color:var(--text-muted)}
+ .plan-timeline{display:flex!important;flex-direction:column;gap:0!important;margin-bottom:8px}.plan-stage{position:relative;padding:0 0 12px 20px;margin-left:5px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:3px;font-size:13px}.plan-stage:before{content:'';position:absolute;left:-5px;top:5px;width:9px;height:9px;border-radius:50%;background:#43B75D}.plan-stage:first-child:before{background:#E6B34E}.plan-mileage{color:#43B75D;font-size:15px}.plan-stage:first-child .plan-mileage{color:#E6B34E}.plan-stage:nth-last-child(2){border-color:transparent;padding-bottom:4px}.plan-note,.plan-journal p{font-size:12px;color:var(--text-muted);margin:3px 0}.plan-journal{padding:10px 0;border-bottom:1px solid var(--border)}
 </style>
 </head>
 <body>
@@ -208,7 +209,7 @@
         <div class="garage-plate">А 123 АА | 13</div><p class="garage-car-trim">2019 · Elegance</p><p class="garage-car-summary">2.5 л · 181 л.с. · АКПП</p><p class="garage-car-mileage">87 500 <span>км</span></p></div><figure class="garage-car-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/2020_Toyota_Camry_S-Edition_front.jpg?width=960" alt="Чёрная Toyota Camry — демонстрационная фотография" width="960" height="516"></figure></div>
         <dl class="garage-fields"><div class="garage-field"><dt>VIN</dt><dd>DEMO0000000000001</dd></div><div class="garage-field"><dt>Топливо</dt><dd>Бензин</dd></div><div class="garage-field"><dt>Привод</dt><dd>Передний</dd></div><div class="garage-field"><dt>Цвет</dt><dd>Чёрный</dd></div><div class="garage-field"><dt>Последнее ТО</dt><dd>80 000 км</dd></div><div class="garage-field"><dt>Следующее ТО</dt><dd>90 000 км</dd></div></dl>
       </div>
-      <div class="garage-condition"><section class="garage-maintenance"><h2>Регламент обслуживания</h2><div class="condition-grid" id="maintenance-grid"></div><button type="button" class="maintenance-open" id="maintenance-open">Показать весь регламент <span aria-hidden="true">›</span></button></section><section class="garage-visit" aria-labelledby="visit-title"><h2 id="visit-title">Последнее посещение</h2><div class="visit-row"><time datetime="2026-09-24">24 сентября 2026</time><span class="visit-status">Выполнено</span></div><p class="condition-note">Пробег при посещении: 80 000 км</p><div class="visit-works"><div class="visit-row"><span>Замена моторного масла</span><strong>1 200 ₽</strong></div><div class="visit-row"><span>Замена масляного фильтра</span><strong>500 ₽</strong></div><div class="visit-row"><span>Диагностика подвески</span><strong>800 ₽</strong></div><div class="visit-row"><span>Масло и расходные материалы</span><strong>4 500 ₽</strong></div></div><div class="visit-row visit-total"><strong>Итого</strong><strong>7 000 ₽</strong></div><button type="button" class="maintenance-open" id="history-open">Вся история обслуживания <span aria-hidden="true">›</span></button></section></div>
+      <div class="garage-condition"><section class="garage-maintenance"><h2>План обслуживания</h2><div class="condition-grid" id="maintenance-grid"></div><button type="button" class="maintenance-open" id="maintenance-open">Полный план обслуживания <span aria-hidden="true">›</span></button></section><section class="garage-visit" aria-labelledby="visit-title"><h2 id="visit-title">Последнее посещение</h2><div class="visit-row"><time datetime="2026-09-24">24 сентября 2026</time><span class="visit-status">Выполнено</span></div><p class="condition-note">Пробег при посещении: 80 000 км</p><div class="visit-works"><div class="visit-row"><span>Замена моторного масла</span><strong>1 200 ₽</strong></div><div class="visit-row"><span>Замена масляного фильтра</span><strong>500 ₽</strong></div><div class="visit-row"><span>Диагностика подвески</span><strong>800 ₽</strong></div><div class="visit-row"><span>Масло и расходные материалы</span><strong>4 500 ₽</strong></div></div><div class="visit-row visit-total"><strong>Итого</strong><strong>7 000 ₽</strong></div><button type="button" class="maintenance-open" id="history-open">Вся история обслуживания <span aria-hidden="true">›</span></button></section></div>
     </article>
     <aside class="garage-sidebar" aria-label="Услуги автосервиса">
       <div class="garage-side-card"><h2>Ближайшее ТО</h2><p class="side-distance">2 500 км</p><p>Замена моторного масла и фильтров</p><button class="btn" type="button" data-demo="Запись в сервис пока недоступна в демонстрационной версии.">Записаться в сервис</button></div>
@@ -224,11 +225,9 @@
     
   </main>
 <dialog id="history-dialog" class="maintenance-dialog" aria-labelledby="history-title"><div class="maintenance-dialog-head"><h2 id="history-title">История обслуживания</h2><button type="button" id="history-close" aria-label="Закрыть">×</button></div><div class="visit-row"><time datetime="2026-09-24">24 сентября 2026</time><span class="visit-status">Выполнено</span></div><p class="condition-note">Пробег: 80 000 км</p><div class="visit-works"><div class="visit-row"><span>Замена моторного масла</span><strong>1 200 ₽</strong></div><div class="visit-row"><span>Замена масляного фильтра</span><strong>500 ₽</strong></div><div class="visit-row"><span>Диагностика подвески</span><strong>800 ₽</strong></div><div class="visit-row"><span>Масло и расходные материалы</span><strong>4 500 ₽</strong></div></div><div class="visit-row visit-total"><strong>Итого</strong><strong>7 000 ₽</strong></div></dialog>
-<dialog id="maintenance-dialog" class="maintenance-dialog" aria-labelledby="maintenance-title"><div class="maintenance-dialog-head"><h2 id="maintenance-title">Регламент обслуживания</h2><button type="button" id="maintenance-close" aria-label="Закрыть">×</button></div><div class="condition-grid" id="maintenance-full"></div></dialog>
+<dialog id="maintenance-dialog" class="maintenance-dialog" aria-labelledby="maintenance-title"><div class="maintenance-dialog-head"><h2 id="maintenance-title">План обслуживания</h2><button type="button" id="maintenance-close" aria-label="Закрыть">×</button></div><div class="condition-grid" id="maintenance-full"></div></dialog>
 <script>
 (() => {
-  const mileage = 87500;
-  const today = new Date();
   const items = [
     {name:'Моторное масло', lastKm:80000, km:10000, lastDate:'2026-09-24', months:12},
     {name:'Масляный фильтр', lastKm:80000, km:10000},
@@ -241,32 +240,20 @@
   ];
   const fmt = n => new Intl.NumberFormat('ru-RU').format(n);
   const dateFmt = d => new Intl.DateTimeFormat('ru-RU').format(d);
-  const clamp = n => Math.max(0, Math.min(100,n));
-  const grid = document.getElementById('maintenance-grid');
-  for (const item of items) {
-    const limits = [], notes = [];
-    if (item.km && item.lastKm != null) {
-      const due = item.lastKm + item.km, remaining = due - mileage;
-      limits.push({percent:remaining/item.km*100, text:remaining<=0?'Срок наступил':fmt(remaining)+' км'});
-      notes.push('До '+fmt(due)+' км');
-    }
-    if (item.months && item.lastDate) {
-      const last = new Date(item.lastDate+'T00:00:00'), due = new Date(last);
-      due.setDate(1); due.setMonth(due.getMonth()+item.months);
-      const maxDay = new Date(due.getFullYear(),due.getMonth()+1,0).getDate();
-      due.setDate(Math.min(last.getDate(),maxDay));
-      const days = Math.ceil((due-today)/86400000);
-      limits.push({percent:(due-today)/(due-last)*100,text:days<=0?'Срок наступил':fmt(days)+' дн.'});
-      notes.push('До '+dateFmt(due));
-    }
-    const limiting = limits.sort((a,b)=>a.percent-b.percent)[0];
-    const p = Math.round(clamp(limiting.percent));
-    const color = limiting.percent<=0?'#E35B5B':p<=25?'#E6B34E':'#43B75D';
-    const node = document.createElement('div');
-    node.innerHTML = '<div class="condition-label"><span>'+item.name+'</span><span style="color:'+color+'">'+p+'% · '+limiting.text+'</span></div><div class="condition-track" role="meter" aria-label="'+item.name+' — остаток интервала" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'"><div class="condition-fill" style="width:'+p+'%;background:'+color+'"></div></div><p class="condition-note">'+notes.join(' или ')+'</p>';
-    document.getElementById('maintenance-full').append(node.cloneNode(true));
-    if (['Моторное масло','Масляный фильтр','Воздушный фильтр','Салонный фильтр'].includes(item.name)) grid.append(node);
+  const groups = new Map();
+  const full = document.getElementById('maintenance-full');
+  for(const item of items){
+    const dueKm=item.km ? item.lastKm+item.km : null;
+    let dueDate=null;
+    if(item.months && item.lastDate){const last=new Date(item.lastDate+'T00:00:00');dueDate=new Date(last);dueDate.setDate(1);dueDate.setMonth(dueDate.getMonth()+item.months);dueDate.setDate(Math.min(last.getDate(),new Date(dueDate.getFullYear(),dueDate.getMonth()+1,0).getDate()));}
+    if(dueKm!==null){if(!groups.has(dueKm))groups.set(dueKm,[]);groups.get(dueKm).push(item.name);}
+    const node=document.createElement('div');node.className='plan-journal';
+    node.innerHTML='<strong>'+item.name+'</strong><p>Последняя замена: '+[item.lastKm!=null?fmt(item.lastKm)+' км':'',item.lastDate?dateFmt(new Date(item.lastDate+'T00:00:00')):''].filter(Boolean).join(' · ')+'</p><p>Следующая замена: '+[dueKm!==null?fmt(dueKm)+' км':'',dueDate?dateFmt(dueDate):''].filter(Boolean).join(' или ')+'</p>';
+    full.append(node);
   }
+  const grid=document.getElementById('maintenance-grid');grid.classList.add('plan-timeline');
+  [...groups.entries()].sort((a,b)=>a[0]-b[0]).forEach(([km,names],i)=>{const node=document.createElement('div');node.className='plan-stage';node.innerHTML='<strong class="plan-mileage">'+fmt(km)+' км</strong><span>'+names.join(' · ')+'</span>';grid.append(node);});
+  const note=document.createElement('p');note.className='plan-note';note.textContent='Сроки по датам — в полном плане.';grid.append(note);
 })();
 </script>
 <script>
