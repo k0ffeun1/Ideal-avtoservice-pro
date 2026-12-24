@@ -140,6 +140,27 @@
     /* Preserve the original photo proportions without letterboxing. */
     .garage-car-top { min-height: 0; }
     .garage-car-photo img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; background: transparent; }
+      /* Override shared landing-page section spacing inside the dashboard. */
+    .garage-condition > section:not(.hero) { padding: 0; border: 0; margin: 0; }
+    .garage-side-message:empty { display: none; }
+    @media(min-width:1280px) {
+      .garage-page { padding-bottom: 8px; }
+      .garage-condition { margin-top: 12px; padding-top: 12px; }
+      .garage-demo { margin: 6px 0 0; }
+    }
+    @media(min-width:1280px) and (max-height:800px) {
+      .garage-page { padding-top: 10px; }
+      .garage-page > .section-title { font-size: 34px; }
+      .garage-layout { margin-top: 10px; }
+      .garage-grid { padding: 12px 22px; }
+      .garage-car-photo { width: min(100%, 350px); justify-self: center; }
+      .garage-car-title { font-size: 32px; }
+      .garage-condition h2 { margin-bottom: 8px; }
+      #maintenance-grid { gap: 5px; margin-bottom: 8px; }
+      .condition-track { margin-top: 3px; }
+      .visit-works { gap: 6px; }
+      .maintenance-open { padding: 7px 12px; }
+    }
   </style>
 </head>
 <body>
